@@ -133,11 +133,11 @@ void GazeboRosBaro::Reset()
 // Update the controller
 void GazeboRosBaro::Update()
 {
-  common::Time sim_time = world->GetSimTime();
+  common::Time sim_time = world->SimTime();
   double dt = updateTimer.getTimeSinceLastUpdate().Double();
 
-  math::Pose pose = link->GetWorldPose();
-  double height = sensor_model_(pose.pos.z, dt);
+  ignition::math::Pose3d pose = link->WorldPose();
+  double height = sensor_model_(pose.Pos().Z(), dt);
 
   if (height_publisher_) {
     height_.header.stamp = ros::Time(sim_time.sec, sim_time.nsec);

@@ -93,8 +93,8 @@ protected:
   gazebo::physics::LinkPtr link_;
   gazebo::physics::PhysicsEnginePtr physics_;
 
-  gazebo::math::Pose gz_pose_;
-  gazebo::math::Vector3 gz_velocity_, gz_acceleration_, gz_angular_velocity_;
+  ignition::math::Pose3d gz_pose_;
+  ignition::math::Vector3d gz_velocity_, gz_acceleration_, gz_angular_velocity_;
 
   ros::CallbackQueue callback_queue_;
   ros::Subscriber subscriber_state_;
